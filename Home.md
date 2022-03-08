@@ -10,9 +10,11 @@ To add functions from lemon to rlemon:
 
 
 ***
-Common Errors: 
+Common Errors/Concerns: 
 
 1. I got a "undefined symbol: Rcppajdsojdsaodj" error. 
    -> Look to see if that is defined in a .cc file in the lemon directory. If it is, move it to the src directory and rename it to have the suffix cpp. 
 2. I'm getting results that seem off, and I don't know why.
    -> Please check that you're using 0-based indexing in rLemon, and not 1-based indexing. Due to how we are processing graphs, using 1-based indexing will cause problems.
+3. I'm unsure how to use the package.
+   -> In general, the docs hopefully explain things completely, but to summarize, all LEMON algorithms are classes. To make them easily compatible with R, rlemon converts their interfaces to that of functions, and exports those instead. To do so, it assumes that you have a list of source nodes and target nodes that define the edges/arcs of the graph, where the first element of each list defines the first edge/arc, the second element defines the second, etc. For each node, we expect them to be addressed by an integral, sequential index, and that any missing indices are implicitly apart of the graph, so having an edge list where the source nodes are {0,1,3} and the target nodes are {0,3,5} implies that nodes 2 and 4 both exist in the graph if numNodes is 6, and that nodes 2,4,7 exist if numNodes is 7. All rlemon functions will error out if some of these conditions are not met, but passing the checks we have in place does not mean that the output is semantically correct, only that it will not error out on the C++ end. 
